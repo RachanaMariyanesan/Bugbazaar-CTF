@@ -1,0 +1,5 @@
+Dockerfile.mysql
+init.sql
+*.log
+*.md
+node_modules/

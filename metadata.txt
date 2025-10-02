@@ -1,0 +1,7 @@
+Room Name: BugBazaar
+Difficulty: Easy–Medium
+Tags: OWASP, SQLi, XSS, PHP, Beginner, Docker
+Description: Explore a vulnerable PHP web app and uncover flags through classic web exploits. Learn SQL injection, XSS, and broken access control in a realistic environment.
+Default Credentials: admin / admin123
+Flags: THM{sql_injection_success}, THM{xss_triggered}, THM{admin_panel_access}, THM{hidden_file_flag}
+Learning Outcomes: Understand and exploit SQLi, XSS, and broken access control in a hands-on lab.

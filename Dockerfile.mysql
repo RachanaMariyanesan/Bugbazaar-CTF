@@ -1,0 +1,5 @@
+FROM mysql:9.4.0
+
+# Secure the PID file directory
+RUN chmod 750 /var/lib/mysql \
+    && chown -R mysql:mysql /var/lib/mysql

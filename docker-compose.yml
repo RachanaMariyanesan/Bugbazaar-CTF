@@ -1,0 +1,37 @@
+services:
+  bugdb:
+    container_name: bugdb
+    build:
+      context: .
+      dockerfile: Dockerfile.mysql
+    command: --pid-file=/var/lib/mysql/mysqld.pid
+    environment:
+      MYSQL_ROOT_PASSWORD: Alo#omorA
+      MYSQL_DATABASE: bugdb
+      MYSQL_USER: ctfuser
+      MYSQL_PASSWORD: ctfpass
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pAlo#omorA"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  webapp:
+    container_name: webapp
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./webapp:/var/www/html
+    depends_on:
+      - bugdb
+
+volumes:
+  db_data:
